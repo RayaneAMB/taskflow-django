@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une tâche</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto;">
+    
+    <h1>📝 Créer une nouvelle tâche</h1>
+    
+    <form method="POST" style="background: #f4f4f4; padding: 20px; border-radius: 5px;">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit" style="padding: 10px 15px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Sauvegarder
+        </button>
+    </form>
+    
+    <br>
+    <a href="{% url 'tasks' %}" style="color: #666; text-decoration: none;">🔙 Retour à la liste</a>
+
+</body>
+</html>

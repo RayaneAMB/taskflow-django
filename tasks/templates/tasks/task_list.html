@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskFlow - Mes Tâches</title>
+</head>
+<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto;">
+    
+    <h1>🎯 Mes Tâches</h1>
+    
+    <a href="{% url 'task-create' %}" style="display: inline-block; margin-bottom: 20px; padding: 10px; background: #28a745; color: white; text-decoration: none; border-radius: 5px;">
+        + Ajouter une tâche
+    </a>
+    
+    <ul style="list-style-type: none; padding: 0;">
+        {% for task in tasks %}
+            <li style="background: #f4f4f4; margin-bottom: 10px; padding: 15px; border-radius: 5px; display: flex; justify-content: space-between;">
+                <strong>{{ task.title }}</strong>
+                <span>
+                    {% if task.completed %} ✅ Terminée {% else %} ⏳ En cours {% endif %}
+                </span>
+            </li>
+        {% empty %}
+            <li>Aucune tâche pour le moment. Faisons quelque chose de productif !</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
